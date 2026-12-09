@@ -6,11 +6,11 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import uuid
 from pathlib import Path
 
 if __name__ == "__main__" and not __package__:
-    import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     __package__ = "pipeline"
 
@@ -68,7 +68,7 @@ def stage_geometry(args, scene, workspace):
             raise ValueError("Source file changed since discovery. Refresh the scene catalog.")
         subprocess.run([str(args.blender),"-b","--factory-startup","--disable-autoexec","--offline-mode",
                         "--python-exit-code","1",str(source),"--python",str(HERE/"export_geometry.py"),
-                        "--",str(temp),scene["scene_revision"]],env=dataset_root_env(workspace),check=True)
+                        "--",str(temp),scene["scene_revision"]],env=dataset_root_env(workspace),stdout=sys.stderr,check=True)
         if not (temp/"geometry.npz").is_file():
             raise ValueError("No geometry file emitted")
         temp.rename(folder)
