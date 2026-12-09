@@ -1,0 +1,20 @@
+{
+  "contract": 1,
+  "references": [
+    {
+      "bank_id": "alex",
+      "path": "alex.png",
+      "description": "A person with short dark hair"
+    },
+    {
+      "bank_id": "kai",
+      "path": "kai.png",
+      "description": "A person with shoulder-length hair"
+    },
+    {
+      "bank_id": "sam",
+      "path": "sam.png",
+      "description": "A person with curly hair"
+    }
+  ]
+}

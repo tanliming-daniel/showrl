@@ -1,0 +1,4 @@
+# Python 3.11 or 3.12. Blender and FFmpeg are separate executables.
+numpy>=1.26,<2
+numba>=0.60,<0.61
+opencv-python-headless>=4.9,<4.12

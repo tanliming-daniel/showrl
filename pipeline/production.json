@@ -1,0 +1,167 @@
+{
+  "contract": 1,
+  "preset": "indoor_previs_v1",
+  "video": {
+    "fps": 24,
+    "width": 768,
+    "height": 432
+  },
+  "variants_per_template": 2,
+  "templates": [
+    {
+      "id": "shot_reverse_shot",
+      "count": [
+        2,
+        2
+      ],
+      "hints": [
+        "seat",
+        "table"
+      ],
+      "min_hint_count": 1,
+      "acts": [
+        "establish",
+        "a_addresses_b",
+        "b_replies"
+      ],
+      "cameras": [
+        "two_shot",
+        "ots_b",
+        "ots_a"
+      ],
+      "requires": [
+        "two_reachable_conversation_positions",
+        "consistent_axis_side",
+        "visible_main_faces"
+      ]
+    },
+    {
+      "id": "sofa_arrival",
+      "count": [
+        3,
+        3
+      ],
+      "hints": [
+        "sofa"
+      ],
+      "min_hint_count": 1,
+      "acts": [
+        "two_seated",
+        "third_enters",
+        "third_stops",
+        "seated_reaction"
+      ],
+      "cameras": [
+        "wide_master",
+        "arrival_medium",
+        "seated_reaction"
+      ],
+      "requires": [
+        "two_seat_anchors_on_same_sofa",
+        "entry_to_stop_path",
+        "collision_free_seating",
+        "visible_arrival"
+      ]
+    },
+    {
+      "id": "crossing",
+      "count": [
+        2,
+        2
+      ],
+      "hints": [],
+      "min_hint_count": 0,
+      "acts": [
+        "enter",
+        "approach",
+        "pass",
+        "separate"
+      ],
+      "cameras": [
+        "fixed_wide",
+        "pan"
+      ],
+      "requires": [
+        "two_collision_free_paths",
+        "visible_screen_order_change"
+      ]
+    },
+    {
+      "id": "corridor_follow",
+      "count": [
+        1,
+        2
+      ],
+      "hints": [],
+      "min_hint_count": 0,
+      "acts": [
+        "enter",
+        "walk",
+        "turn_or_stop"
+      ],
+      "cameras": [
+        "side_track",
+        "rear_follow",
+        "front_retreat"
+      ],
+      "requires": [
+        "reachable_walking_path",
+        "camera_swept_clearance",
+        "camera_translation"
+      ]
+    },
+    {
+      "id": "sit_stand",
+      "count": [
+        1,
+        2
+      ],
+      "hints": [
+        "seat"
+      ],
+      "min_hint_count": 1,
+      "acts": [
+        "sit_or_stand",
+        "hold",
+        "walk_or_react"
+      ],
+      "cameras": [
+        "medium",
+        "wide"
+      ],
+      "requires": [
+        "validated_seat_anchor",
+        "foot_support",
+        "collision_free_transition"
+      ]
+    },
+    {
+      "id": "meeting",
+      "count": [
+        3,
+        5
+      ],
+      "hints": [
+        "table",
+        "seat"
+      ],
+      "min_hint_count": 2,
+      "acts": [
+        "group_seated",
+        "speaker_stands",
+        "others_react"
+      ],
+      "cameras": [
+        "wide_master",
+        "speaker",
+        "listener_two_shot"
+      ],
+      "requires": [
+        "shared_table",
+        "enough_distinct_seats",
+        "stand_clearance",
+        "visible_speaker"
+      ]
+    }
+  ]
+}
